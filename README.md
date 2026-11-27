@@ -21,6 +21,4 @@ Easy to Use: It strips away all the confusing technical jargon, making deep stoc
 Saves Bandwidth: Because it doesn't download the same data twice, it uses much less internet data and runs smoothly even on slower connections.
 
 # USER ADAPTATION
-Time: Special achievements are given for spending time in the app (per visit), which can range from just loading the app to 1 hour.
-Visits: More and more visits changes the header by tracking browser cookies, and on the 3rd visit an achievement is triggered, and something mildly fun happens.
 Searches: Your recent searches are shown under the main stock/ticker/company search bar, which is saved even when relogging through browser cookies also triggering another achievement for your first search.
