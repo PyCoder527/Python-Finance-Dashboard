@@ -13,43 +13,6 @@ controller = CookieController()
 # ⚠️ Streamlit needs a tiny pause to read cookies on the very first load
 time.sleep(0.2)
 
-# --- CORRECTED USER VISIT TRACKING ---
-# 1. Try to get the existing visit count from the browser cookie
-visit_count = controller.get("user_visits")
-
-# 2. Check if we have already accounted for this specific tab session
-if "has_counted_this_session" not in st.session_state:
-    if visit_count is None:
-        # First-time visitor setup
-        visit_count = 1
-        controller.set("user_visits", visit_count)
-        st.session_state.is_first_timer = True
-    else:
-        # Returning visitor logic - ONLY increment once per tab session lifecycle
-        visit_count = int(visit_count) + 1
-        controller.set("user_visits", visit_count)
-        st.session_state.is_first_timer = False
-
-    # Lock the counter for the rest of this session's reruns
-    st.session_state.has_counted_this_session = True
-    st.session_state.current_visit_number = visit_count
-else:
-    # On script reruns, use the cached visit number without changing the cookie
-    visit_count = st.session_state.current_visit_number
-
-# 3. Render the correct UI messages based on the locked session state
-if getattr(st.session_state, "is_first_timer", False):
-    st.write("### Welcome! This is your **First Time** visiting this website.")
-else:
-    if visit_count == 2:
-        st.write("### Welcome back! This is your **2nd visit**.")
-    elif visit_count == 3:
-        st.write("### Great to see you again! This is your **3rd visit**.")
-        st.balloons()
-    else:
-        st.write(f"### You are a frequent flyer! This is visit number **{visit_count}**.")
-        st.balloons()
-
 # Reset historical data cleanly
 if st.button("Reset my visit history"):
     controller.remove("user_visits")
